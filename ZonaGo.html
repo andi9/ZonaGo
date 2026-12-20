@@ -623,7 +623,7 @@ function recoveryMode(on){
 }
 fi.addEventListener('submit',async function(e){
  e.preventDefault();var em=val('ie').toLowerCase(),pw=document.getElementById('ip').value;
- if(!/^\\S+@\\S+\\.\\S+$/.test(em))return er(fi,'Email tidak valid');
+ if(fi.dataset.recovery!=='1'&&!/^\\S+@\\S+\\.\\S+$/.test(em))return er(fi,'Email tidak valid');
  if(pw.length<8)return er(fi,'Kata sandi minimal 8 karakter');
  if(!sb)return er(fi,'Supabase belum dikonfigurasi. Isi supabase-config.js terlebih dahulu.');
  er(fi,'');busy(fi,1,fi.dataset.recovery==='1'?'Menyimpan...':'Memproses...');
