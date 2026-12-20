@@ -597,7 +597,10 @@ function setUser(u){
  if(!u)return;
  var meta=u.user_metadata||{},email=u.email||'';
  me=String(meta.username||email.split('@')[0]||'pengguna').toLowerCase().replace(/[^a-z0-9._-]/g,'').slice(0,24)||'pengguna';
- if(typeof D!=='undefined'&&D&&D.prof){D.prof.n=meta.full_name||meta.name||email.split('@')[0]||me;sv2()}
+ if(typeof D!=='undefined'&&D&&D.prof){
+  D.prof.n=meta.full_name||meta.name||email.split('@')[0]||me;sv2();
+  var badge=document.querySelector('.pf .nm');if(badge)badge.textContent=D.prof.n;
+ }
 }
 function enter(u){setUser(u);au.hidden=true;window.scrollTo(0,0)}
 var fm=au.querySelector('.fm'),swp=0;
