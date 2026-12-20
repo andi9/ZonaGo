@@ -1,5 +1,5 @@
 -- ZonaGo: akses aman untuk Panel Developer.
--- Jalankan di Supabase SQL Editor setelah akun admin dibuat lewat aplikasi.
+-- Jalankan di Supabase SQL Editor sebelum memberikan akses admin pertama.
 create table if not exists public.admin_users (
   user_id uuid primary key references auth.users(id) on delete cascade,
   role text not null default 'admin' check (role in ('admin','owner')),
