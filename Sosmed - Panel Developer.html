@@ -98,7 +98,8 @@ textarea.ti{min-height:54px;resize:none;display:block;margin-top:6px}
 <script src="supabase-config.js"></script>
 <script>
 var KD='sosmed_dev_v1',D;
-var cfg=window.ZONAGO_CONFIG||{},sb=null;\ntry{if(window.supabase&&cfg.url&&cfg.anonKey&&cfg.anonKey.indexOf('PASTE_')!==0)sb=window.supabase.createClient(cfg.url,cfg.anonKey)}catch(e){}
+var cfg=window.ZONAGO_CONFIG||{},sb=null;
+try{if(window.supabase&&cfg.url&&cfg.anonKey&&cfg.anonKey.indexOf('PASTE_')!==0)sb=window.supabase.createClient(cfg.url,cfg.anonKey)}catch(e){}
 var $=function(i){return document.getElementById(i)};
 function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
 function eq(s){return esc(s).split('"').join('&quot;')}
