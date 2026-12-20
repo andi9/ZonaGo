@@ -609,18 +609,36 @@ function setMode(m,anim){
  setTimeout(function(){fm.classList.remove('sw');fm.style.height='';fm.style.transition='';swp=0},950)}
 document.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){setMode(b.dataset.m,1)}});
 document.querySelectorAll('.eye').forEach(function(b){function s(v){b.innerHTML=ic(v?'eyeoff':'eye',18)}s(0);b.onclick=function(){var i=document.getElementById(b.dataset.e),h=i.type=='password';i.type=h?'text':'password';s(h);b.setAttribute('aria-label',h?'Sembunyikan kata sandi':'Tampilkan kata sandi')}});
+function recoveryMode(on){
+ fi.dataset.recovery=on?'1':'';
+ fi.querySelector('h1').textContent=on?'Atur Kata Sandi Baru':'Masuk';
+ fi.querySelector('.sub').textContent=on?'Masukkan kata sandi baru untuk akunmu.':'Masukkan data akun untuk masuk ke Sosmed.';
+ document.getElementById('ie').closest('label').hidden=on;
+ fi.querySelector('.rw').hidden=on;
+ fi.querySelector('.or').hidden=on;
+ fi.querySelector('.pv').hidden=on;
+ fi.querySelector('.sw2').hidden=on;
+ fi.querySelector('.yb span').textContent=on?'Simpan Kata Sandi':'Masuk';
+ document.getElementById('ip').autocomplete=on?'new-password':'current-password';
+}
 fi.addEventListener('submit',async function(e){
  e.preventDefault();var em=val('ie').toLowerCase(),pw=document.getElementById('ip').value;
  if(!/^\\S+@\\S+\\.\\S+$/.test(em))return er(fi,'Email tidak valid');
- if(pw.length<6)return er(fi,'Kata sandi minimal 6 karakter');
+ if(pw.length<8)return er(fi,'Kata sandi minimal 8 karakter');
  if(!sb)return er(fi,'Supabase belum dikonfigurasi. Isi supabase-config.js terlebih dahulu.');
- er(fi,'');busy(fi,1,'Memproses...');
+ er(fi,'');busy(fi,1,fi.dataset.recovery==='1'?'Menyimpan...':'Memproses...');
  try{
-  var out=await sb.auth.signInWithPassword({email:em,password:pw});
+  if(fi.dataset.recovery==='1'){
+   var changed=await sb.auth.updateUser({password:pw});
+   if(changed.error)throw changed.error;
+   recoveryMode(false);enter(changed.data.user);toast('Kata sandi berhasil diperbarui');
+  }else{
+   var out=await sb.auth.signInWithPassword({email:em,password:pw});
   if(out.error)throw out.error;
   enter(out.data.user);toast('Selamat datang kembali');
+  }
  }catch(x){authError(fi,x)}
- finally{busy(fi,0,'Masuk')}
+ finally{busy(fi,0,fi.dataset.recovery==='1'?'Simpan Kata Sandi':'Masuk')}
 });
 fu.addEventListener('submit',async function(e){
  e.preventDefault();var em=val('se').toLowerCase(),nm=em.split('@')[0],p1=document.getElementById('sp').value,p2=document.getElementById('sc').value;
@@ -641,7 +659,7 @@ document.querySelector('[data-soon="Lupa kata sandi"]').onclick=async function()
  var em=val('ie').toLowerCase();
  if(!/^\\S+@\\S+\\.\\S+$/.test(em))return er(fi,'Masukkan email akun terlebih dahulu.');
  if(!sb)return er(fi,'Supabase belum dikonfigurasi.');
- try{var r=await sb.auth.resetPasswordForEmail(em);if(r.error)throw r.error;er(fi,'Tautan pemulihan dikirim jika email terdaftar.')}
+ try{var r=await sb.auth.resetPasswordForEmail(em,{redirectTo:window.location.origin+window.location.pathname});if(r.error)throw r.error;er(fi,'Tautan pemulihan dikirim jika email terdaftar.')}
  catch(x){authError(fi,x)}
 };
 document.getElementById('lo').onclick=async function(){
@@ -656,8 +674,9 @@ async function bootAuth(){
   var r=await sb.auth.getSession();if(r.error)throw r.error;
   if(r.data.session)enter(r.data.session.user);else au.hidden=false;
   sb.auth.onAuthStateChange(function(event,session){
-   if(session)enter(session.user);
-   else if(event==='SIGNED_OUT'){currentUser=null;au.hidden=false;setMode('in',0)}
+   if(event==='PASSWORD_RECOVERY'){au.hidden=false;setMode('in',0);recoveryMode(true);return}
+   if(session){recoveryMode(false);enter(session.user)}
+   else if(event==='SIGNED_OUT'){currentUser=null;recoveryMode(false);au.hidden=false;setMode('in',0)}
   });
  }catch(x){au.hidden=false;authError(fi,x)}
 }
