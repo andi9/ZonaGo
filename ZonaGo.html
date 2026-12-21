@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ZonaGo</title>
+<meta name="zonago-backend" content="Supabase Auth + profiles v1">
 <meta name="claude:search" content="Beranda aplikasi sosial media bertema gelap dengan sidebar kaca. Pengguna bisa menulis postingan, menyukai, berkomentar, dan menyimpan. Tampilan seperti aplikasi sosmed atau Instagram dengan nuansa ungu.">
 <style>
 :root{color-scheme:light;--bg:#e8eaee;--s1:rgba(255,255,255,.55);--s2:rgba(255,255,255,.65);--bd:rgba(20,24,40,.12);--tx:#161a24;--mu:#6b7280;--ac:#1f2430;--acl:#1f2430;--pk:#D4537E;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -470,7 +471,7 @@ body.gp{overflow:hidden}
 <p class="sub">Masukkan data akun untuk masuk ke Sosmed.</p>
 <label class="f">Email<div class="fld"><i data-ic="mail" data-s="17"></i><input id="ie" type="email" autocomplete="email" placeholder="nama@email.com"></div></label>
 <label class="f">Kata sandi<div class="fld"><i data-ic="lock" data-s="17"></i><input id="ip" type="password" autocomplete="current-password" placeholder="Kata sandi"><button type="button" class="eye" data-e="ip" aria-label="Tampilkan kata sandi"></button></div></label>
-<div class="rw" style="justify-content:flex-end"><button type="button" class="lk" data-soon="Lupa kata sandi">Lupa kata sandi?</button></div>
+<div class="rw"><label class="ck"><input type="checkbox" id="rm" checked>Ingat saya</label><button type="button" class="lk" data-soon="Lupa kata sandi">Lupa kata sandi?</button></div>
 <p class="er" role="alert"></p>
 <button class="yb" type="submit"><span>Masuk</span><i data-ic="arrow" data-s="17"></i></button>
 <div class="or">Atau lanjut dengan</div>
@@ -515,8 +516,7 @@ body.gp{overflow:hidden}
 </div></aside>
 <div id="ts" role="status"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script>
 var P={home:"M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z",chat:"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z",plus:"M12 5v14M5 12h14",search:"M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3",user:"M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z",menu:"M3 6h18M3 12h18M3 18h18",bell:"M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0",heart:"M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z",cmt:"M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z",bookmark:"M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z",users:"M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8",compass:"M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM16.2 7.8l-2.1 6.3-6.3 2.1 2.1-6.3z",set:"M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6",out:"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9",x:"M18 6L6 18M6 6l12 12",send:"M22 2L11 13M22 2l-7 20-4-9-9-4z"};
 function ic(n,s,f){return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="'+(f?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+P[n]+'"/></svg>'}
@@ -525,7 +525,7 @@ function esc(s){var d=document.createElement('div');d.textContent=s;return d.inn
 var COL=['#534AB7','#0F6E56','#993C1D','#993556','#185FA5','#854F0B'];
 function col(n){var h=0;for(var i=0;i<n.length;i++)h+=n.charCodeAt(i);return COL[h%COL.length]}
 function ini(n){return n.slice(0,2).toUpperCase()}
-var KEY='sosmed_posts_v1',me='pengguna';
+var KEY='sosmed_posts_v1',me='andigondil';
 var posts=[
 {id:3,n:'Rina',t:'45 menit lalu',x:'Pagi ini ngopi sambil lihat hujan. Ada yang punya rekomendasi lagu santai?',l:24,d:0,s:0,c:[{n:'Dika',x:'Coba yang akustik, cocok.'}]},
 {id:2,n:'Dika',t:'2 jam lalu',x:'Akhirnya selesai juga proyek minggu ini. Waktunya istirahat.',l:84,d:0,s:0,c:[]},
@@ -580,109 +580,96 @@ var sd=document.getElementById('sd'),ov=document.getElementById('ov');
 function drawer(o){sd.classList.toggle('o',o);ov.classList.toggle('o',o)}
 document.getElementById('mb').onclick=function(){drawer(true)};
 document.getElementById('cb').onclick=ov.onclick=function(){drawer(false)};
-document.addEventListener('click',function(e){var b=e.target.closest('[data-soon]');if(b&&b.dataset.soon!=='Lupa kata sandi'){drawer(false);toast(b.dataset.soon+' segera hadir')}});
+document.addEventListener('click',function(e){var b=e.target.closest('[data-soon]');if(b){drawer(false);toast(b.dataset.soon+' segera hadir')}});
 document.addEventListener('keydown',function(e){if(e.key=='Escape')drawer(false)});
 var names=['Rina','Dika','Sinta','Alumni','Bayu'];
 document.getElementById('stories').innerHTML='<div class="st me"><div class="ring"><div class="av" style="background:var(--s1)">'+ic('plus',17)+'</div></div>Kamu</div>'+names.map(function(n){return '<div class="st"><div class="ring"><div class="av" style="background:'+col(n)+'">'+ini(n)+'</div></div>'+n+'</div>'}).join('');
 P.mail="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 6l-10 7L2 6";P.lock="M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM7 11V7a5 5 0 0 1 10 0v4";P.eye="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z";P.eyeoff="M17.9 17.9A10.9 10.9 0 0 1 12 20c-7 0-11-8-11-8a18.5 18.5 0 0 1 5.1-5.9M9.9 4.2A9 9 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.2 3.2M14.1 14.1a3 3 0 1 1-4.2-4.2M1 1l22 22";P.arrow="M5 12h14M12 5l7 7-7 7";P.apple="M16 3c0 1.7-1.3 3-3 3 0-1.7 1.3-3 3-3zM12 7c-3-1.5-6 .5-6 4.500 0 4 2.500 9.500 4.500 9.500 1 0 1-.5 1.500-.5s.5.500 1.500.5c2 0 4.500-5.500 4.500-9.500 0-3-2.500-5-6-4.500z";
 var au=document.getElementById('au'),fi=document.getElementById('fi'),fu=document.getElementById('fu');
-var cfg=window.ZONAGO_CONFIG||{},sb=null,currentUser=null;
-try{if(window.supabase&&cfg.url&&cfg.anonKey&&cfg.anonKey.indexOf('PASTE_')!==0)sb=window.supabase.createClient(cfg.url,cfg.anonKey)}catch(e){}
+/* Kunci publishable/anon aman untuk browser. Jangan pernah menaruh service_role di sini. */
+var SB_URL='https://vrdkjcwyoanwopbtyjwj.supabase.co';
+var SB_ANON='sb_publishable_kCUr13ljF1QFHpFB6ZQWJw_LvNpDvWr';
+var sb=null,authUser=null,authProfile=null;
+try{if(window.supabase&&window.supabase.createClient){sb=window.supabase.createClient(SB_URL,SB_ANON,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}})}}catch(e){console.error('Supabase init:',e)}
 function val(id){return document.getElementById(id).value.trim()}
 function er(f,m){f.querySelector('.er').textContent=m}
 function busy(f,on,t){var b=f.querySelector('.yb');b.disabled=on;b.querySelector('span').textContent=t}
-function authError(f,e){var m=e&&e.message?e.message:'Terjadi kesalahan autentikasi';er(f,m)}
-function setUser(u){
- currentUser=u||null;
- if(!u)return;
- var meta=u.user_metadata||{},email=u.email||'';
- me=String(meta.username||email.split('@')[0]||'pengguna').toLowerCase().replace(/[^a-z0-9._-]/g,'').slice(0,24)||'pengguna';
- if(typeof D!=='undefined'&&D&&D.prof){
-  D.prof.n=meta.full_name||meta.name||email.split('@')[0]||me;sv2();
-  var badge=document.querySelector('.pf .nm');if(badge)badge.textContent=D.prof.n;
- }
+function setAuthError(f,e){var m=(e&&e.message)||'Terjadi kesalahan. Coba lagi.';if(/invalid login credentials/i.test(m))m='Email atau kata sandi salah.';else if(/email not confirmed/i.test(m))m='Email belum diverifikasi. Periksa kotak masuk email.';else if(/user already registered/i.test(m))m='Email sudah terdaftar. Silakan masuk.';er(f,m)}
+function usernameFrom(name,email){var x=(name||'').toLowerCase().replace(/[^a-z0-9_]+/g,'').replace(/^_+|_+$/g,'');if(!x)x=(email||'pengguna').split('@')[0].toLowerCase().replace(/[^a-z0-9_]/g,'');return x.slice(0,24)||'pengguna'}
+async function loadCloudProfile(user){
+  if(!sb||!user)return null;
+  var q=await sb.from('profiles').select('id,username,full_name,avatar_url,bio,status_text').eq('id',user.id).maybeSingle();
+  if(q.error)throw q.error;
+  return q.data||null;
 }
-function enter(u){setUser(u);au.hidden=true;window.scrollTo(0,0)}
+function applyCloudUser(user,profile){
+  authUser=user;authProfile=profile||{};
+  me=(authProfile.username||usernameFrom('',user.email)).toLowerCase();
+  if(!D.prof)D.prof={};
+  D.prof.n=authProfile.full_name||authProfile.username||me;
+  D.prof.b=authProfile.bio||'';
+  D.prof.av=authProfile.avatar_url||'';
+  sv2();
+  var side=document.querySelector('.pf');
+  if(side){var n=side.querySelector('.nm'),h=side.querySelector('.mt');if(n)n.textContent=D.prof.n;if(h)h.textContent='@'+me;}
+  au.hidden=true;
+  if(typeof badges==='function')badges();
+  if(typeof render==='function')render();
+  if(typeof paintMe==='function')paintMe();
+  if(typeof cv!=='undefined'&&cv==='profile'&&typeof rPr==='function')rPr();
+}
+async function bootAuth(){
+  if(!sb){au.hidden=false;er(fi,'Koneksi Supabase belum tersedia. Periksa internet lalu muat ulang.');return}
+  try{
+    var r=await sb.auth.getSession();
+    if(r.error)throw r.error;
+    if(r.data.session){var u=r.data.session.user,pf=await loadCloudProfile(u);applyCloudUser(u,pf)}
+    else{authUser=null;authProfile=null;au.hidden=false}
+  }catch(e){console.error(e);au.hidden=false;setAuthError(fi,e)}
+}
 var fm=au.querySelector('.fm'),swp=0;
 function setMode(m,anim){
- function apply(){fm.classList.toggle('fl',m=='up');if(anim)au.dataset.f=m=='up'?'a':'b';else delete au.dataset.f;er(fi,'');er(fu,'');au.scrollTop=0}
- return apply();
- swp=1;fm.classList.add('sw');
- setTimeout(function(){var h0=fm.offsetHeight;apply();var h1=fm.offsetHeight;fm.style.height=h0+'px';fm.offsetHeight;fm.style.transition='height .4s ease';fm.style.height=h1+'px'},350);
- setTimeout(function(){fm.classList.remove('sw');fm.style.height='';fm.style.transition='';swp=0},950)}
+function apply(){fm.classList.toggle('fl',m=='up');if(anim)au.dataset.f=m=='up'?'a':'b';else delete au.dataset.f;er(fi,'');er(fu,'');au.scrollTop=0}
+return apply();
+swp=1;fm.classList.add('sw');
+setTimeout(function(){var h0=fm.offsetHeight;apply();var h1=fm.offsetHeight;fm.style.height=h0+'px';fm.offsetHeight;fm.style.transition='height .4s ease';fm.style.height=h1+'px'},350);
+setTimeout(function(){fm.classList.remove('sw');fm.style.height='';fm.style.transition='';swp=0},950)}
 document.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){setMode(b.dataset.m,1)}});
 document.querySelectorAll('.eye').forEach(function(b){function s(v){b.innerHTML=ic(v?'eyeoff':'eye',18)}s(0);b.onclick=function(){var i=document.getElementById(b.dataset.e),h=i.type=='password';i.type=h?'text':'password';s(h);b.setAttribute('aria-label',h?'Sembunyikan kata sandi':'Tampilkan kata sandi')}});
-function recoveryMode(on){
- fi.dataset.recovery=on?'1':'';
- fi.querySelector('h1').textContent=on?'Atur Kata Sandi Baru':'Masuk';
- fi.querySelector('.sub').textContent=on?'Masukkan kata sandi baru untuk akunmu.':'Masukkan data akun untuk masuk ke Sosmed.';
- document.getElementById('ie').closest('label').hidden=on;
- fi.querySelector('.rw').hidden=on;
- fi.querySelector('.or').hidden=on;
- fi.querySelector('.pv').hidden=on;
- fi.querySelector('.sw2').hidden=on;
- fi.querySelector('.yb span').textContent=on?'Simpan Kata Sandi':'Masuk';
- document.getElementById('ip').autocomplete=on?'new-password':'current-password';
-}
 fi.addEventListener('submit',async function(e){
- e.preventDefault();var em=val('ie').toLowerCase(),pw=document.getElementById('ip').value;
- if(fi.dataset.recovery!=='1'&&!/^\\S+@\\S+\\.\\S+$/.test(em))return er(fi,'Email tidak valid');
- if(pw.length<8)return er(fi,'Kata sandi minimal 8 karakter');
- if(!sb)return er(fi,'Supabase belum dikonfigurasi. Isi supabase-config.js terlebih dahulu.');
- er(fi,'');busy(fi,1,fi.dataset.recovery==='1'?'Menyimpan...':'Memproses...');
- try{
-  if(fi.dataset.recovery==='1'){
-   var changed=await sb.auth.updateUser({password:pw});
-   if(changed.error)throw changed.error;
-   recoveryMode(false);enter(changed.data.user);toast('Kata sandi berhasil diperbarui');
-  }else{
-   var out=await sb.auth.signInWithPassword({email:em,password:pw});
-  if(out.error)throw out.error;
-  enter(out.data.user);toast('Selamat datang kembali');
-  }
- }catch(x){authError(fi,x)}
- finally{busy(fi,0,fi.dataset.recovery==='1'?'Simpan Kata Sandi':'Masuk')}
+  e.preventDefault();var em=val('ie').toLowerCase(),pw=document.getElementById('ip').value;
+  if(!/^\S+@\S+\.\S+$/.test(em))return er(fi,'Email tidak valid');
+  if(pw.length<6)return er(fi,'Kata sandi minimal 6 karakter');
+  if(!sb)return er(fi,'Supabase belum terhubung. Periksa koneksi internet.');
+  er(fi,'');busy(fi,1,'Memproses...');
+  try{
+    var r=await sb.auth.signInWithPassword({email:em,password:pw});
+    if(r.error)throw r.error;
+    var pf=await loadCloudProfile(r.data.user);
+    applyCloudUser(r.data.user,pf);toast('Berhasil masuk ke ZonaGo');
+  }catch(x){setAuthError(fi,x)}finally{busy(fi,0,'Masuk')}
 });
 fu.addEventListener('submit',async function(e){
- e.preventDefault();var em=val('se').toLowerCase(),nm=em.split('@')[0],p1=document.getElementById('sp').value,p2=document.getElementById('sc').value;
- if(!/^\\S+@\\S+\\.\\S+$/.test(em))return er(fu,'Email tidak valid');
- if(p1.length<8)return er(fu,'Kata sandi minimal 8 karakter');
- if(p1!=p2)return er(fu,'Konfirmasi kata sandi tidak sama');
- if(!sb)return er(fu,'Supabase belum dikonfigurasi. Isi supabase-config.js terlebih dahulu.');
- er(fu,'');busy(fu,1,'Membuat akun...');
- try{
-  var out=await sb.auth.signUp({email:em,password:p1,options:{data:{full_name:nm}}});
-  if(out.error)throw out.error;
-  if(out.data.session){enter(out.data.user);toast('Akun berhasil dibuat')}
-  else{er(fu,'Pendaftaran berhasil. Buka email untuk konfirmasi, lalu masuk.');setMode('in',0)}
- }catch(x){authError(fu,x)}
- finally{busy(fu,0,'Buat Akun')}
+  e.preventDefault();var em=val('se').toLowerCase(),nm=val('sn'),p1=document.getElementById('sp').value,p2=document.getElementById('sc').value;
+  if(!/^\S+@\S+\.\S+$/.test(em))return er(fu,'Email tidak valid');
+  if(p1.length<6)return er(fu,'Kata sandi minimal 6 karakter');
+  if(p1!=p2)return er(fu,'Konfirmasi kata sandi tidak sama');
+  if(!sb)return er(fu,'Supabase belum terhubung. Periksa koneksi internet.');
+  er(fu,'');busy(fu,1,'Membuat akun...');
+  try{
+    nm=em.split('@')[0];var un=usernameFrom(nm,em);
+    var r=await sb.auth.signUp({email:em,password:p1,options:{data:{username:un,full_name:nm}}});
+    if(r.error)throw r.error;
+    if(r.data.session){var pf=await loadCloudProfile(r.data.user);applyCloudUser(r.data.user,pf);toast('Akun ZonaGo berhasil dibuat')}
+    else{er(fu,'Pendaftaran berhasil. Buka email untuk verifikasi, lalu kembali ke ZonaGo dan masuk.');setMode('in',1);document.getElementById('ie').value=em;toast('Tautan verifikasi dikirim ke email')}
+  }catch(x){setAuthError(fu,x)}finally{busy(fu,0,'Buat Akun')}
 });
-document.querySelector('[data-soon="Lupa kata sandi"]').onclick=async function(){
- var em=val('ie').toLowerCase();
- if(!/^\\S+@\\S+\\.\\S+$/.test(em))return er(fi,'Masukkan email akun terlebih dahulu.');
- if(!sb)return er(fi,'Supabase belum dikonfigurasi.');
- try{var r=await sb.auth.resetPasswordForEmail(em,{redirectTo:window.location.origin+window.location.pathname});if(r.error)throw r.error;er(fi,'Tautan pemulihan dikirim jika email terdaftar.')}
- catch(x){authError(fi,x)}
-};
 document.getElementById('lo').onclick=async function(){
- if(!sb)return;
- var b=this;b.disabled=true;
- var r=await sb.auth.signOut();b.disabled=false;
- if(r.error)toast('Gagal keluar: '+r.error.message);else{drawer(false);setMode('in',0);au.hidden=false}
+  drawer(false);
+  try{if(sb)await sb.auth.signOut()}catch(e){console.error(e)}
+  authUser=null;authProfile=null;au.hidden=false;setMode('in');
+  document.getElementById('ip').value='';toast('Kamu sudah keluar');
 };
-async function bootAuth(){
- if(!sb){au.hidden=false;er(fi,'Koneksi Supabase belum disiapkan. Periksa supabase-config.js.');return}
- try{
-  var r=await sb.auth.getSession();if(r.error)throw r.error;
-  if(r.data.session)enter(r.data.session.user);else au.hidden=false;
-  sb.auth.onAuthStateChange(function(event,session){
-   if(event==='PASSWORD_RECOVERY'){au.hidden=false;setMode('in',0);recoveryMode(true);return}
-   if(session){recoveryMode(false);enter(session.user)}
-   else if(event==='SIGNED_OUT'){currentUser=null;recoveryMode(false);au.hidden=false;setMode('in',0)}
-  });
- }catch(x){au.hidden=false;authError(fi,x)}
-}
 var KD='sosmed_data_v2';
 function seed(){return{prof:{n:'andigondil',b:'Suka berbagi cerita dan musik.'},fr:[{n:'Rina',h:'rina',f:1,o:1},{n:'Dika',h:'dika',f:1,o:1},{n:'Sinta',h:'sinta',f:1,o:0},{n:'Bayu',h:'bayu',f:0,o:1},{n:'Alumni',h:'alumni',f:1,o:0},{n:'Maya',h:'maya',f:0,o:0},{n:'Rizky',h:'rizky',f:0,o:0},{n:'Tika',h:'tika',f:0,o:1}],ch:[{n:'Dika',u:2,m:[{w:0,x:'Aplikasinya jadi kapan?',t:'09.10'},{w:1,x:'Lagi dirancang, tampilannya elegan',t:'09.12'},{w:0,x:'Siap bro',t:'09.13'}]},{n:'Rina',u:1,m:[{w:0,x:'Foto tadi bagus banget',t:'Kemarin'}]},{n:'Sinta',u:0,m:[{w:0,x:'Besok jadi reuni ya?',t:'Kemarin'},{w:1,x:'Jadi, jam 4 sore',t:'Kemarin'}]},{n:'Alumni',u:9,m:[{w:0,x:'Ada info lowongan baru di Bandung',t:'Sen'}]}],nt:[{k:'heart',x:'Rina menyukai postinganmu',t:'5 menit lalu',r:0},{k:'cmt',x:'Dika mengomentari: Mantap!',t:'1 jam lalu',r:0},{k:'users',x:'Bayu mulai mengikutimu',t:'3 jam lalu',r:0},{k:'heart',x:'Sinta menyukai postinganmu',t:'Kemarin',r:1}],st:{n:1,s:1,p:0}}}
 var D;try{D=JSON.parse(localStorage.getItem(KD))}catch(e){}
@@ -709,6 +696,19 @@ function send(){var i=document.getElementById('ci'),v=i.value.trim();if(!v)retur
 setTimeout(function(){var RP=['Oke, siap!','Haha iya betul','Nanti kabari ya','Mantap','Boleh, ayo!'];c.m.push({w:0,x:RP[c.m.length%5],t:nowT()});if(oc!==k)c.u++;sv2();if(cv=='chat'&&oc===k)rCh();badges()},1000)}
 function rPr(){var mine=posts.filter(function(p){return p.n==me}),fl=D.fr.filter(function(f){return f.o}).length,fg=D.fr.filter(function(f){return f.f}).length,pf=D.prof;
 pg('profile').innerHTML='<div class="card ct">'+A(me,60)+'<div class="nm big">'+esc(pf.n)+'</div><div class=mt>@'+me+'</div><div class=bio>'+esc(pf.b)+'</div><div class=stt><div><b>'+mine.length+'</b>Postingan</div><div><b>'+fl+'</b>Pengikut</div><div><b>'+fg+'</b>Mengikuti</div></div>'+(ed?'<div class=ef><input id=pn class=ti maxlength=30 value="'+eq(pf.n)+'" aria-label=Nama><textarea id=pb class=ti maxlength=120 aria-label=Bio>'+esc(pf.b)+'</textarea><button class=pbtn data-pe=1>Simpan</button></div>':'<button class="sm ed" data-pe=0>Edit profil</button>')+'</div>'+H('Postingan saya')+(mine.length?mine.map(mini).join(''):'<div class=em>Belum ada postingan.</div>')}
+async function saveCloudProfile(){
+  var n=val('pn'),bi=val('pb');
+  if(!n||n.length<2){toast('Nama minimal 2 karakter');return}
+  if(!sb||!authUser){toast('Sesi pengguna tidak ditemukan');return}
+  var b=document.querySelector('[data-pe="1"]');if(b){b.disabled=true;b.textContent='Menyimpan...'}
+  try{
+    var r=await sb.from('profiles').update({full_name:n,bio:bi,updated_at:new Date().toISOString()}).eq('id',authUser.id).select('id,username,full_name,avatar_url,bio,status_text').single();
+    if(r.error)throw r.error;
+    authProfile=r.data;D.prof.n=r.data.full_name||n;D.prof.b=r.data.bio||'';sv2();ed=0;
+    var side=document.querySelector('.pf .nm');if(side)side.textContent=D.prof.n;
+    rPr();toast('Profil berhasil disimpan ke Supabase');
+  }catch(e){console.error(e);if(b){b.disabled=false;b.textContent='Simpan'}toast('Gagal menyimpan profil: '+(e.message||'periksa koneksi'))}
+}
 function rNt(){var u=D.nt.filter(function(n){return !n.r}).length;
 pg('notif').innerHTML='<div class="ph hd sp">Notifikasi'+(u?'<button class=sm data-nr>Tandai semua dibaca</button>':'')+'</div>'+D.nt.map(function(n){return '<div class="li'+(n.r?'':' unr')+'"><div class="ib nic">'+ic(n.k,16)+'</div><div class=fx><div>'+esc(n.x)+'</div><div class=mt>'+n.t+'</div></div>'+(n.r?'':'<span class=un></span>')+'</div>'}).join('')}
 function rSv(){var L=posts.filter(function(p){return p.s}),AD=B.filter(function(a){return a.s});pg('saved').innerHTML=H('Tersimpan')+(L.length||AD.length?L.map(mini).join('')+AD.map(adCard).join(''):'<div class=em>Belum ada yang tersimpan. Tap Simpan pada postingan atau iklan.</div>')}
@@ -731,7 +731,7 @@ if(t.closest('[data-cs]')){send();return}
 if(b=t.closest('[data-fh]')){var f=D.fr.find(function(x){return x.h==b.dataset.fh});f.f=f.f?0:1;sv2();R[cv]();return}
 if(b=t.closest('[data-ft]')){ft=+b.dataset.ft;rFr();return}
 if(b=t.closest('.li[data-pid] .sm')){var p=posts.find(function(q){return q.id==b.closest('.li').dataset.pid});p.s=p.s?0:1;save();R[cv]();toast(p.s?'Postingan disimpan':'Dihapus dari simpanan');return}
-if(b=t.closest('[data-pe]')){if(b.dataset.pe=='0'){ed=1}else{var n=val('pn'),bi=val('pb');if(n)D.prof.n=n;D.prof.b=bi;sv2();ed=0;document.querySelector('.pf .nm').textContent=D.prof.n}rPr();return}
+if(b=t.closest('[data-pe]')){if(b.dataset.pe=='0'){ed=1;rPr()}else{saveCloudProfile()}return}
 if(t.closest('[data-nr]')){D.nt.forEach(function(n){n.r=1});sv2();rNt();badges();return}
 if(b=t.closest('[data-tg]')){D.st[b.dataset.tg]=D.st[b.dataset.tg]?0:1;sv2();rSt();badges();return}
 if(b=t.closest('[data-dp],[data-rs]')){if(!b.dataset.c){b.dataset.c=1;b.textContent='Yakin? Tap lagi';return}
@@ -775,10 +775,9 @@ document.addEventListener('change',function(e){if(e.target.id=='fk'){document.ge
 var hs=document.querySelector('.sb input');hs.addEventListener('input',function(){Q=hs.value.trim();go('explore')});
 fi.querySelector('h1').textContent='Masuk';fu.querySelector('h1').textContent='Daftar';
 document.getElementById('sn').closest('label').style.display='none';document.getElementById('st').closest('.rw').style.display='none';
-au.hidden=false;
+au.hidden=true;
 badges();document.querySelector('.pf .nm').textContent=D.prof.n;
-icons();render();
-bootAuth();
+icons();render();bootAuth();
 </script>
 <script>
 /* ===== Latar cuaca & waktu (Open-Meteo, tanpa API key) ===== */
@@ -1162,7 +1161,7 @@ if(t.closest('[data-roll]'))mv({r:1})});
 (function(){
 var QURL='https://data.bmkg.go.id/DataMKG/TEWS/autogempa.json',QMAX=6*3600e3,QKEY='zg_quake_closed';
 /* Isi dari Supabase > Project Settings > API (kunci 'anon' aman dipakai di aplikasi). Kosong = ambil langsung dari BMKG. */
-var SB_URL=(window.ZONAGO_CONFIG&&window.ZONAGO_CONFIG.url)||'',SB_KEY=(window.ZONAGO_CONFIG&&window.ZONAGO_CONFIG.anonKey)||'';
+var SB_URL='',SB_KEY='';
 var SBH={apikey:SB_KEY,Authorization:'Bearer '+SB_KEY};
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
